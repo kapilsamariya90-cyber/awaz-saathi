@@ -155,7 +155,6 @@ legend { font-weight: 700; padding: 0; margin-bottom: 6px; }
 .notice p { margin: 0 0 10px; }
 .greet { font-size: 1.5rem; font-weight: 700; line-height: 1.5; margin: 8px 0 14px; }
 .greet:focus { outline: 3px solid currentColor; outline-offset: 4px; }
-#name-first, #name-last, #set-name-first, #set-name-last { display: block; width: 100%; max-width: 420px; min-height: 56px; font-size: 1.2rem; padding: 10px 12px; border: 3px solid var(--ink); border-radius: 10px; background: #fff; color: #000; box-sizing: border-box; }
 .policy { margin: 16px 0; padding: 16px; border: 2px solid var(--ink); border-radius: 12px; background: var(--surf); }
 .policy p { margin: 0 0 12px; }
 /* ऐप का रंग: हर रंग के बटन पर सफ़ेद अक्षर कम से कम 6.5 गुना कंट्रास्ट के साथ */
@@ -193,6 +192,12 @@ html.hc { --ink: #000; --surf: #fff; --muted: #000; --rule: #000; --focus: #0000
 html.hc body { background: #fff; color: #000; }
 [hidden] { display: none !important; }
 .big-mic { width: 100%; min-height: 96px; font-size: 1.5rem; margin: 12px 0; }
+.cmd-form { margin: 8px 0 12px; }
+.cmd-label { display: block; font-size: 1.25rem; font-weight: 700; margin: 6px 0 4px; }
+.cmd-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.cmd-input { flex: 1 1 240px; width: 100%; min-width: 0; min-height: 64px; box-sizing: border-box; padding: 12px 14px; font-size: 1.25rem; color: var(--ink); background: var(--surf); border: 2px solid var(--ink); border-radius: 12px; }
+.cmd-btn { flex: 0 0 auto; min-width: 150px; min-height: 64px; font-size: 1.2rem; margin: 0; }
+.cmd-row .cmd-btn { flex: 1 1 150px; }
 .cam-preview { display: block; width: 100%; max-width: 420px; min-height: 120px; background: #000; border: 2px solid var(--ink); border-radius: 12px; margin: 10px 0; }
 .photo { display: block; max-width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 12px; margin: 10px 0; }
 #tc-result .btn { margin: 6px 0; }
@@ -251,9 +256,26 @@ html.hc body { background: #fff; color: #000; }
 .gm-pad.lit{background:#ffe082;color:#111;box-shadow:0 0 0 4px #ff8f00}
 .gm-tokens{margin:8px 0 0;padding-inline-start:1.2em;font-size:1.05rem;line-height:1.6}
 .gm-tokens li.turn{font-weight:700;text-decoration:underline}
+.auth-gate { position: fixed; inset: 0; z-index: 10000; background: #0A2540; color: #fff; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: auto; }
+.auth-gate[hidden] { display: none; }
+.auth-box { max-width: 560px; width: 100%; }
+.auth-box h1 { font-size: 1.9rem; line-height: 1.4; margin: 0 0 14px; }
+.auth-box p { font-size: 1.2rem; line-height: 1.6; }
+.gate-btn { display: block; width: 100%; min-height: 72px; font-size: 1.5rem; margin: 18px 0; }
+.gate-msg { font-size: 1.2rem; min-height: 3em; }
 </style>
 </head>
 <body>
+<div aria-describedby="gate-desc" aria-labelledby="gate-title" aria-modal="true" class="auth-gate" hidden="" id="auth-gate" lang="hi" role="dialog">
+<div class="auth-box">
+<h1 id="gate-title" tabindex="-1">आवाज़ साथी में आपका स्वागत है</h1>
+<p id="gate-desc">ऐप इस्तेमाल करने के लिए पहले Google से साइन इन करें। जब तक साइन इन नहीं होगा, ऐप आगे नहीं खुलेगा।</p>
+<p class="hint">सिर्फ़ Google खाते से साइन इन होता है। ऐप आपसे ईमेल, फ़ोन नंबर या पासवर्ड नहीं माँगता।</p>
+<button aria-label="Google से साइन इन करें। दबाने पर आपके फ़ोन का Google खाता चुनने की स्क्रीन खुलेगी" class="btn primary gate-btn" id="gate-signin" type="button">Google से साइन इन करें</button>
+<p aria-live="polite" class="gate-msg" id="gate-msg" role="status"></p>
+</div>
+</div>
+
 <span class="sr-only" id="hx-back">पिछली स्क्रीन पर लौटने के लिए दबाएँ।</span>
 <noscript><p>यह ऐप अभी पूरी तरह शुरू नहीं हो पाया। ऐप बंद करके दोबारा खोलें।</p></noscript>
 <a aria-describedby="hx-skip" class="skip" href="#main">सीधे मुख्य सामग्री पर जाएँ</a><span class="sr-only" id="hx-skip">स्क्रीन के बाकी हिस्से छोड़कर सीधे मुख्य सामग्री पर जाने के लिए दबाएँ।</span>
@@ -261,43 +283,17 @@ html.hc body { background: #fff; color: #000; }
 <h1>आवाज़ साथी</h1>
 <p class="dev" data-dev-line="">डेवलपर: कपिल</p>
 </header>
-<div aria-live="polite" class="status" id="status" role="status">आवाज़ साथी तैयार है।<br>सबसे ऊपर का बड़ा बटन दबाकर बोल सकते हैं।<br>या नीचे दिए किसी हिस्से तक स्क्रॉल करें।</div>
+<div aria-live="polite" class="status" id="status" role="status">आवाज़ साथी तैयार है।<br>"बोलकर काम करें" में लिखकर या बोलकर निर्देश दे सकते हैं।<br>या नीचे दिए किसी हिस्से तक स्क्रॉल करें।</div>
 <main id="main" tabindex="-1">
-<!-- ===== अभिवादन (समय के हिसाब से) और पहली बार का वैकल्पिक नाम ===== -->
+<!-- ===== अभिवादन (समय के हिसाब से) ===== -->
 <div id="greet-box">
 <p aria-live="polite" class="greet" id="greet" tabindex="-1"></p>
-</div>
-<div aria-labelledby="h-name" class="notice" hidden="" id="name-panel" role="region">
-<h2 class="panel-title" id="h-name" tabindex="-1">साइन-इन (वैकल्पिक)</h2>
-<ul class="bullets"><li>अगर आप चाहें तो अपना पहला नाम लिखें। तब ऐप अभिवादन में आपका नाम लेगा।</li><li>ईमेल और फ़ोन नंबर भी लिख सकते हैं। ईमेल के लिए "Gmail खाता चुनें" दबा सकते हैं।</li><li>कुछ न लिखना चाहें तो "बाद में" दबाएँ। यह सवाल दोबारा नहीं आएगा।</li></ul>
-<ul class="bullets"><li><strong>साफ़ बात:</strong> ये जानकारी अभी सिर्फ़ इसी फ़ोन में सहेजी जाती है।<br>अभी यह कहीं भेजी नहीं जाती।</li><li>ऐप आपके Gmail या Google खाते से नाम नहीं पढ़ता।</li><li>इसलिए नाम आपको खुद लिखना होगा।</li><li>फ़ोन नंबर नहीं माँगा जाता।</li></ul>
-<label for="name-first">पहला नाम</label>
-<input aria-describedby="hx-name-first" autocomplete="given-name" id="name-first" maxlength="40" type="text"/>
-<p class="hint" id="hx-name-first">पहला नाम लिखें, जैसे रमेश। इसके बिना नाम सहेजा नहीं जाएगा।</p>
-<label for="name-last">दूसरा नाम (वैकल्पिक)</label>
-<input aria-describedby="hx-name-last" autocomplete="family-name" id="name-last" maxlength="40" type="text"/>
-<p class="hint" id="hx-name-last">दूसरा नाम, जैसे शर्मा। यह लिखना ज़रूरी नहीं है।</p>
-<div class="actions">
-<button aria-describedby="hx-name-gmail" class="btn" id="name-gmail" type="button">Gmail खाता चुनें</button>
-<p class="hint" id="hx-name-gmail">दबाने पर फ़ोन में खाता चुनने की स्क्रीन खुलेगी। इससे सिर्फ़ आपका Gmail पता लिया जाता है। ऐप आपका पासवर्ड नहीं देखता।</p>
-<label for="name-email">ईमेल (वैकल्पिक)</label>
-<input aria-describedby="hx-name-email" autocomplete="email" id="name-email" inputmode="email" maxlength="80" type="email"/>
-<p class="hint" id="hx-name-email">अपना ईमेल लिखें, जैसे नाम@gmail.com। या ऊपर Gmail खाता चुनें।</p>
-<label for="name-phone">फ़ोन नंबर (वैकल्पिक)</label>
-<input aria-describedby="hx-name-phone" autocomplete="tel" id="name-phone" inputmode="tel" maxlength="16" type="tel"/>
-<p class="hint" id="hx-name-phone">दस अंकों का मोबाइल नंबर। लिखना ज़रूरी नहीं है।</p>
-<button aria-describedby="hx-name-save" class="btn primary" id="name-save" type="button">नाम सहेजें</button>
-<button aria-describedby="hx-name-skip" class="btn" id="name-skip" type="button">बाद में / <span lang="en">Skip</span></button>
-</div>
-<p class="hint" id="hx-name-save">नाम सहेजें: जो लिखा है वह इसी फ़ोन में रहेगा। अभिवादन में यही नाम लिया जाएगा।</p>
-<p class="hint" id="hx-name-skip">बाद में: अभी कुछ नहीं सहेजा जाएगा। अभिवादन बिना नाम के होगा। यह सवाल दोबारा नहीं पूछा जाएगा। नाम, ईमेल या फ़ोन बाद में सेटिंग में जोड़ सकते हैं।</p>
-<p aria-live="polite" class="note" id="name-msg"></p>
 </div>
 <!-- ===== बोलकर काम करें ===== -->
 <!-- ===== होम ===== -->
 <div class="panel" id="panel-home">
 <div aria-label="प्राइवेसी की सूचना" class="notice" hidden="" id="privacy-notice" role="region">
-<ul class="bullets"><li><strong>पहली बार ऐप नाम, ईमेल और फ़ोन (वैकल्पिक) माँग सकता है।</strong> ये आप ही लिखते हैं।</li><li>सब काम, और यह जानकारी भी, आपके फ़ोन में रहती है।</li></ul>
+<ul class="bullets"><li><strong>ऐप चलाने के लिए पहले Google से साइन इन होता है।</strong> सिर्फ़ Google साइन-इन की जानकारी ली जाती है।</li><li>ज़्यादातर काम आपके फ़ोन में ही होते हैं।</li></ul>
 <div class="actions">
 <button aria-describedby="hx-notice-read" class="btn primary" id="notice-read" type="button">प्राइवेसी पॉलिसी पढ़ें</button>
 <button aria-describedby="hx-notice-close" class="btn" id="notice-close" type="button">सूचना बंद करें</button>
@@ -348,13 +344,21 @@ html.hc body { background: #fff; color: #000; }
 <!-- ===== सेटिंग (हमेशा आख़िरी) ===== -->
 <div class="panel cat-screen" hidden="" id="cat-voice"><span class="sr-only" id="hx-back-cat-voice">आवाज़ और बोलना से बाहर निकलकर मुख्य सूची पर लौटने के लिए दबाएँ।</span><button aria-describedby="hx-back-cat-voice" class="btn back" data-back="" type="button">वापस</button>
 <h2 class="panel-title" id="h-voice" tabindex="-1">बोलकर काम करें</h2><button aria-describedby="hx-soon-v" aria-disabled="true" class="btn" type="button">वॉइस कॉल: जल्द आ रहा है</button><p class="note" id="hx-soon-v">वॉइस कॉल की सुविधा अभी जल्द आ रही है। अभी इसे चालू नहीं किया जा सकता।</p>
-<ul class="bullets"><li>नीचे बड़ा बटन दबाएँ, फिर एक आदेश साफ़ आवाज़ में बोलें।</li><li>ऐप वही हिस्सा खोल देगा।</li></ul>
+<ul class="bullets"><li>नीचे लिखने का खाना है। वहाँ आदेश लिखकर "खोलें" दबाएँ, या कीबोर्ड पर Go दबाएँ।</li><li>या "बोलकर निर्देश दो" दबाकर साफ़ आवाज़ में बोलें। सुनते समय यही बटन "सुनना बंद करो" बोलता है।</li><li>ऐप वही हिस्सा या ऐप खोल देगा, और नतीजा सुनाएगा।</li></ul>
 <section aria-labelledby="h-voice-cmd">
-<h3 class="sec-title" id="h-voice-cmd" tabindex="-1">आदेश बोलें</h3>
-<button aria-describedby="hx-mic" aria-label="बोलकर आदेश देने के लिए दबाएँ" aria-pressed="false" class="btn primary big-mic" id="mic-btn" type="button">बोलकर काम करें</button>
-<p class="hint" id="hx-mic">दबाने पर फ़ोन सुनने लगेगा। पहली बार माइक्रोफ़ोन की इजाज़त माँग सकता है। दोबारा दबाने पर सुनना बंद होगा।</p>
+<h3 class="sec-title" id="h-voice-cmd" tabindex="-1">आदेश दें</h3>
+<form aria-labelledby="h-voice-cmd" class="cmd-form" id="cmd-form" role="search">
+<label class="cmd-label" for="cmd-input">बोलकर या लिखकर निर्देश दें</label>
+<p class="hint" id="hx-cmd">जैसे "यूट्यूब खोलो" या "खोलो YouTube" लिखें। फिर "खोलें" दबाएँ।</p>
+<div class="cmd-row">
+<input aria-describedby="hx-cmd" autocapitalize="none" autocomplete="off" class="cmd-input" enterkeyhint="go" id="cmd-input" placeholder="यहाँ लिखें, जैसे: यूट्यूब खोलो" spellcheck="false" type="search"/>
+<button aria-describedby="hx-mic" aria-label="बोलकर निर्देश दो" aria-pressed="false" class="btn primary cmd-btn" id="mic-btn" type="button">बोलकर निर्देश दो</button>
+<button class="btn primary cmd-btn" id="cmd-go" type="submit">खोलें</button>
+</div>
+</form>
+<p class="hint" id="hx-mic">माइक्रोफ़ोन दबाने पर फ़ोन सुनने लगेगा। पहली बार माइक्रोफ़ोन की इजाज़त माँग सकता है। दोबारा दबाने पर सुनना बंद होगा।</p>
 <p aria-live="polite" class="note" id="mic-state"></p>
-<ul class="bullets note"><li>बोलने के नमूने: "वीडियो जोड़ो", "आवाज़ निकालो", "मिलाओ", "गाना", "वोकल रिमूवर", "तस्वीर"।</li><li>"रंग पहचानें", "कैमरा", "सेटिंग", "होम", "मेन्यू", "पढ़कर सुनाओ", "किताब", "स्क्रीन रिकॉर्डर"।</li><li>"स्पीकर साफ़ करो", "नाम बदलो", "रुको", "मदद"।</li></ul>
+<ul class="bullets note"><li>बोलने और लिखने के नमूने: "वीडियो जोड़ो", "आवाज़ निकालो", "मिलाओ", "गाना", "वोकल रिमूवर", "तस्वीर", "यूट्यूब खोलो", "खोलो YouTube", "व्हाट्सऐप खोलो"।</li><li>"रंग पहचानें", "कैमरा", "सेटिंग", "होम", "मेन्यू", "पढ़कर सुनाओ", "किताब", "स्क्रीन रिकॉर्डर"।</li><li>"स्पीकर साफ़ करो", "नाम बदलो", "रुको", "मदद"।</li></ul>
 <ul class="bullets note"><li>बोली पहचानने का काम फ़ोन की अपनी बोली-पहचान सेवा करती है।</li><li>यह सुविधा फ़ोन पर निर्भर है।</li><li>अगर फ़ोन में नहीं चलती, तो ऐप खुद बोलकर और लिखकर बताएगा।</li></ul>
 </section>
 </div><div class="panel cat-screen" hidden="" id="cat-video"><span class="sr-only" id="hx-back-cat-video">वीडियो से बाहर निकलकर मुख्य सूची पर लौटने के लिए दबाएँ।</span><button aria-describedby="hx-back-cat-video" class="btn back" data-back="" type="button">वापस</button>
@@ -1149,28 +1153,8 @@ html.hc body { background: #fff; color: #000; }
 <p class="hint" id="hx-reset">आकार, कंट्रास्ट, रंग, थीम, भाषा और गति वापस डिफ़ॉल्ट पर आ जाएँगे। घोषणा, स्क्रीन चालू रखो और गुनू की सेटिंग भी। सब सेटिंग्स पहले जैसी हो जाएँगी।</p>
 </section>
 <section aria-labelledby="h-myname" id="myname-sec">
-<h3 class="sec-title" id="h-myname">मेरा नाम</h3>
-<ul class="bullets note"><li>नाम, ईमेल और फ़ोन अभी सिर्फ़ इसी फ़ोन में रहते हैं, कहीं भेजे नहीं जाते।</li><li>नाम अभिवादन में लिया जाता है।</li></ul>
-<p aria-live="polite" class="note" id="set-name-now">अभी कोई नाम सहेजा नहीं है।</p>
-<label for="set-name-first">पहला नाम</label>
-<input aria-describedby="hx-set-name-first" autocomplete="given-name" id="set-name-first" maxlength="40" type="text"/>
-<p class="hint" id="hx-set-name-first">पहला नाम लिखें या बदलें। खाली छोड़ने पर नाम सहेजा नहीं जाएगा।</p>
-<label for="set-name-last">दूसरा नाम (वैकल्पिक)</label>
-<input aria-describedby="hx-set-name-last" autocomplete="family-name" id="set-name-last" maxlength="40" type="text"/>
-<p class="hint" id="hx-set-name-last">दूसरा नाम लिखना ज़रूरी नहीं है।</p>
-<button aria-describedby="hx-set-gmail" class="btn" id="set-gmail" type="button">Gmail खाता चुनें</button>
-<p class="hint" id="hx-set-gmail">दबाने पर फ़ोन में खाता चुनने की स्क्रीन खुलेगी। इससे सिर्फ़ आपका Gmail पता लिया जाता है। ऐप आपका पासवर्ड नहीं देखता।</p>
-<label for="set-email">ईमेल (वैकल्पिक)</label>
-<input aria-describedby="hx-set-email" autocomplete="email" id="set-email" inputmode="email" maxlength="80" type="email"/>
-<p class="hint" id="hx-set-email">अपना ईमेल लिखें, जैसे नाम@gmail.com। या ऊपर Gmail खाता चुनें।</p>
-<label for="set-phone">फ़ोन नंबर (वैकल्पिक)</label>
-<input aria-describedby="hx-set-phone" autocomplete="tel" id="set-phone" inputmode="tel" maxlength="16" type="tel"/>
-<p class="hint" id="hx-set-phone">दस अंकों का मोबाइल नंबर। लिखना ज़रूरी नहीं है।</p>
-<button aria-describedby="hx-set-name-save" class="btn primary" id="set-name-save" type="button">नाम सहेजें</button>
-<p class="hint" id="hx-set-name-save">दबाने पर लिखा हुआ नाम इसी फ़ोन में सहेजा जाएगा।</p>
-<button aria-describedby="hx-set-name-del" class="btn" id="set-name-del" type="button">नाम, ईमेल और फ़ोन मिटाएँ</button>
-<p class="hint" id="hx-set-name-del">दबाने पर सहेजे हुए नाम, ईमेल और फ़ोन नंबर फ़ोन से मिट जाएँगे। अभिवादन बिना नाम के होगा।</p>
-<p aria-live="polite" class="support" id="set-name-msg"></p>
+<h3 class="sec-title" id="h-myname">Google साइन-इन</h3>
+<ul class="bullets note"><li>ऐप चलाने के लिए Google से साइन इन ज़रूरी है। यह हर नए इंस्टॉल पर एक बार पूछा जाता है, और ऐप का डेटा मिटाने या ऐप दोबारा इंस्टॉल करने के बाद फिर पूछा जाता है।</li><li>साइन-इन के बाद ऐप आपका Google नाम थोड़ी देर दिखाता है।</li><li>ईमेल, फ़ोन नंबर या अलग से नाम नहीं माँगा जाता।</li></ul>
 </section>
 <section aria-labelledby="h-privacy" id="privacy-sec">
 <h3 class="sec-title" data-reveal="privacy-sec-body" id="h-privacy" tabindex="-1">प्राइवेसी पॉलिसी</h3>
@@ -1183,12 +1167,11 @@ html.hc body { background: #fff; color: #000; }
 <div aria-labelledby="privacy-title" class="policy" hidden="" id="privacy-body" role="region">
 <h4 id="privacy-title" tabindex="-1">आवाज़ साथी – प्राइवेसी पॉलिसी</h4>
 <p>डेवलपर: कपिल. संपर्क: 9896471058 (WhatsApp).</p>
-<p><strong>1. हम क्या इकट्ठा करते हैं:</strong> पहली बार ऐप एक वैकल्पिक साइन-इन दिखाता है। इसमें आप पहला नाम, ईमेल (या Gmail पता) और चाहें तो फ़ोन नंबर लिख सकते हैं। कुछ भी अनिवार्य नहीं है, "बाद में" दबाकर छोड़ सकते हैं।<br>कोई विज्ञापन या ट्रैकिंग नहीं है।<br>एक छोटी बात है।<br>मौसम में आखिरी चुनी जगह आपके फ़ोन में सेव रहती है।<br>यह बात नीचे आइटम 15 में पूरी लिखी है।</p>
+<p><strong>1. हम क्या इकट्ठा करते हैं:</strong> ऐप खोलने के लिए Google से साइन इन ज़रूरी है। Google और Firebase Authentication सेवा हमें आपके Google खाते की वही जानकारी देती हैं जो साइन-इन के लिए चाहिए: खाते की पहचान, आपका नाम और ईमेल पता। इसके अलावा हम कुछ नहीं माँगते। फ़ोन नंबर, पता या पासवर्ड नहीं लिया जाता।<br>कोई विज्ञापन या ट्रैकिंग नहीं है।<br>एक छोटी बात है।<br>मौसम में आखिरी चुनी जगह आपके फ़ोन में सेव रहती है।<br>यह बात नीचे आइटम 15 में पूरी लिखी है।</p>
 <p><strong>2. आपकी फ़ाइलें और आवाज़:</strong> आप जो ऑडियो, वीडियो, फ़ोटो या रिकॉर्डिंग चुनते हैं।<br>उन पर सारा काम आपके अपने फ़ोन में ही होता है।<br>वे किसी सर्वर पर नहीं भेजी जातीं।<br>हमें वे कभी नहीं मिलतीं।</p>
 <p><strong>3. परमिशन:</strong> माइक्रोफ़ोन सिर्फ़ दो मौकों पर चलता है।<br>पहला, जब आप गाने के साथ रिकॉर्डिंग चुनते हैं।<br>दूसरा, जब आप "बोलकर काम करें" बटन दबाकर बोलते हैं।<br>बिना आपके बटन दबाए रिकॉर्डिंग शुरू नहीं होती।<br>फ़ाइलें या गैलरी: सिर्फ़ वही फ़ाइल जो आप खुद चुनते हैं।<br>बोलकर सुनाने में फ़ोन की अपनी आवाज़ इस्तेमाल होती है।</p>
 <p><strong>4. आपकी सेटिंग:</strong> अक्षर का आकार, कंट्रास्ट, रंग, भाषा और गति जैसी सेटिंग।<br>ये सिर्फ़ आपके फ़ोन में सेव होती हैं।<br>हमें ये नहीं दिखतीं।</p>
-<p><strong>4क. वैकल्पिक नाम:</strong> अगर आप चाहें तो अपना नाम लिख सकते हैं।<br>इससे अभिवादन में वह नाम लिया जाता है।<br>यह नाम सिर्फ़ आपके फ़ोन में सेव होता है।<br>यह कहीं भेजा नहीं जाता।<br>सेटिंग में जाकर कभी भी बदला या मिटाया जा सकता है।<br>हम आपके Gmail या Google खाते से नाम नहीं पढ़ते।</p>
-<p><strong>4ख. साइन-इन की जानकारी:</strong> नाम, ईमेल और फ़ोन नंबर अभी सिर्फ़ इसी फ़ोन में सहेजे जाते हैं।<br>ये कहीं भेजे नहीं जाते।<br>आगे चलकर इनसे यह गिना जाएगा कि ऐप कितने लोग इस्तेमाल करते हैं।<br>ज़रूरी अपडेट भी इन्हीं से बताए जा सकते हैं।<br>भेजने की व्यवस्था जुड़ने से पहले यह नीति और ऐप का नोट अपडेट होगा।<br>आप सेटिंग में "नाम, ईमेल और फ़ोन मिटाएँ" दबाकर सब मिटा सकते हैं।<br>हम यह जानकारी किसी को बेचते या देते नहीं।</p>
+<p><strong>4ख. Google साइन-इन:</strong> साइन-इन का सत्र आपके फ़ोन में Firebase Authentication के ज़रिए रहता है, ताकि आपको बार-बार साइन इन न करना पड़े।<br>ऐप अपनी ओर से आपका नाम या ईमेल अलग से नहीं सहेजता।<br>ऐप का डेटा मिटाने या ऐप दोबारा इंस्टॉल करने पर फिर से साइन इन पूछा जाएगा।<br>Google और Firebase के खाते में साइन-इन की जानकारी उनकी अपनी नीति के अनुसार रहती है।<br>इस जानकारी को विज्ञापन या किसी और काम के लिए इस्तेमाल नहीं किया जाता, और यह किसी को बेची या दी नहीं जाती।</p>
 <p><strong>5. तीसरे पक्ष से साझा:</strong> हम आपकी कोई जानकारी किसी को बेचते या देते नहीं।</p>
 <p><strong>6. बच्चे:</strong> ऐप सबके लिए है और हम बच्चों से कोई जानकारी नहीं लेते।</p>
 <p><strong>7. बदलाव:</strong> नीति बदली तो नई तारीख के साथ यहीं अपडेट होगी।</p>
@@ -1200,7 +1183,7 @@ html.hc body { background: #fff; color: #000; }
 <p><strong>13. स्क्रीन रिकॉर्डर:</strong> स्क्रीन रिकॉर्डिंग सिर्फ़ आपके फ़ोन में बनती है।<br>यह कहीं अपलोड नहीं होती।<br>आवाज़ रिकॉर्ड करने के लिए माइक्रोफ़ोन की अनुमति आप खुद देते हैं।<br>रिकॉर्डिंग तभी बनती है जब आप शुरू करने का बटन दबाते हैं।<br>फ़ाइल आप खुद सेव या शेयर करते हैं।</p>
 <p><strong>14. वोकल रिमूवर:</strong> गाने से आवाज़ कम करना सिर्फ़ आपके फ़ोन में होता है।<br>आपकी फ़ाइल किसी सर्वर पर नहीं भेजी जाती।<br>हम उसे कभी नहीं देखते।<br>बनी हुई फ़ाइल आप खुद सेव करते हैं।</p>
 <p><strong>15. मौसम:</strong> मौसम वाला हिस्सा Open-Meteo मौसम सेवा से जुड़ता है।<br>इस सेवा को जगह का नाम और देश भेजा जाता है।<br>या जगह के अक्षांश-देशांतर (latitude, longitude) भेजे जाते हैं।<br>आपके फ़ोन का इंटरनेट पता (IP address) भी इसे दिखता है।<br>"मेरी जगह का मौसम" दबाने पर आपकी जगह ली जाती है।<br>यह फ़ोन की अनुमति से होता है।<br>वह जगह सिर्फ़ उसी मौसम सेवा को भेजी जाती है।<br>उसे आपके फ़ोन में सेव नहीं किया जाता।<br>वह कहीं और नहीं भेजी जाती।<br>आखिरी चुनी जगह आपके फ़ोन के फ़ोन में सेव रहती है।<br>ताकि अगली बार वही जगह दिखे।<br>इसमें नाम, अक्षांश-देशांतर और देश का कोड होता है।<br>आप फ़ोन की Settings में जाकर इस ऐप का डेटा मिटाकर यह हटा सकते हैं।<br>Open-Meteo अपने सर्वर पर क्या रखता है, उसकी नीति में देखें।<br>आवाज़ साथी उस नीति के लिए ज़िम्मेदार नहीं है।</p>
-<p>अंतिम अपडेट: 28 नवंबर 2026.</p>
+<p>अंतिम अपडेट: 29 नवंबर 2026.</p>
 <button aria-describedby="hx-privacy-close" class="btn" id="privacy-close" type="button">बंद करें और सेटिंग पर लौटें</button>
 <p class="hint" id="hx-privacy-close">दबाने पर पॉलिसी बंद होगी। फ़ोकस फिर "प्राइवेसी पॉलिसी पढ़ें" बटन पर जाएगा।</p>
 </div>
@@ -1209,12 +1192,11 @@ html.hc body { background: #fff; color: #000; }
 <div aria-labelledby="privacy-en-title" class="policy" hidden="" id="privacy-en-body" lang="en" role="region">
 <h4 id="privacy-en-title" tabindex="-1">Awaz Saathi – Privacy Policy</h4>
 <p>Developer: Kapil. Contact: 9896471058 (WhatsApp).</p>
-<p><strong>1. What we collect:</strong> On first launch the app shows an optional sign-in. You may type your first name, your email (or pick your Gmail address) and, if you wish, your phone number.<br>Nothing is compulsory. You can press "Skip" (बाद में).<br>There are no ads and no tracking.<br>One small exception: weather saves your last chosen place.<br>It is saved only on your phone.<br>Item 15 below explains this fully.</p>
+<p><strong>1. What we collect:</strong> Signing in with Google is needed to use the app. Google and Firebase Authentication give us only what sign-in needs from your Google account: an account ID, your name and your email address. We ask for nothing more. We do not take your phone number, address or password.<br>There are no ads and no tracking.<br>One small exception: weather saves your last chosen place.<br>It is saved only on your phone.<br>Item 15 below explains this fully.</p>
 <p><strong>2. Your files and voice:</strong> All work on the files you choose happens only on your phone.<br>They are not sent to any server.<br>We never receive them.</p>
 <p><strong>3. Permissions:</strong> The microphone is used in only two cases.<br>First, when you choose to record along with a song.<br>Second, when you press "Work by voice" (बोलकर काम करें) and speak.<br>Recording never starts without you pressing a button.<br>Files and gallery: only the file you pick yourself.<br>The read-aloud feature uses your phone's own voice.</p>
 <p><strong>4. Your settings:</strong> Settings such as text size, contrast, colour, language and speed.<br>They are saved only on your phone.<br>We cannot see them.</p>
-<p><strong>4a. Optional name:</strong> If you wish, you can type your name for the greeting.<br>The name is saved only on your phone.<br>It is never sent anywhere.<br>You can change or delete it in Settings at any time.<br>We do not read your name from your Gmail or Google account.</p>
-<p><strong>4b. Sign-in details:</strong> For now, your name, email and phone number are saved only on your phone.<br>The app does not send them anywhere yet.<br>Later they will be used to count how many people use the app, and to send important updates.<br>Before the app starts sending them, this policy and the app's update notes will say so first.<br>In Settings you can press "Erase name, email and phone" to delete them at any time.<br>We do not sell or give these details to anyone.</p>
+<p><strong>4b. Google sign-in:</strong> The sign-in session is kept on your phone by Firebase Authentication, so you do not have to sign in every time.<br>The app shows your name, but it does not save your name or email separately.<br>If you clear the app data or reinstall the app, you will be asked to sign in again.<br>Your sign-in details are kept in Google and Firebase under their own policies.<br>We do not use these details for ads or any other purpose, and we do not sell or give them to anyone.</p>
 <p><strong>5. Sharing with third parties:</strong> We do not sell or give any of your information to anyone.</p>
 <p><strong>6. Children:</strong> The app is for everyone.<br>We do not collect any information from children.</p>
 <p><strong>7. Changes:</strong> If the policy changes, we will update it here.<br>It will show a new date.</p>
@@ -1226,7 +1208,7 @@ html.hc body { background: #fff; color: #000; }
 <p><strong>13. Screen recorder:</strong> Screen recording is made only on your phone.<br>It is not uploaded anywhere.<br>You give the microphone permission yourself to record your voice.<br>A recording is made only when you press the start button.<br>You save or share the file yourself.</p>
 <p><strong>14. Vocal remover:</strong> Removing the singer's voice happens only on your own phone.<br>Your file is not sent to any server.<br>We never see it.<br>You save the made file yourself.</p>
 <p><strong>15. Weather:</strong> The weather part connects to the Open-Meteo weather service.<br>This service receives the place name and country you chose.<br>Or it receives the latitude and longitude of the place.<br>It can also see your phone's internet address (IP address).<br>When you press "My place's weather", your location is taken.<br>Your phone asks for your permission first.<br>That location is sent only to this weather service.<br>It is not stored on your phone.<br>It is not sent anywhere else.<br>Your last chosen place is saved inside this app on your phone.<br>It includes the name, latitude, longitude and country code.<br>This lets the same place show next time.<br>You can clear this by deleting this app's data in your phone's Settings.<br>Your current location from "My place" is never saved.<br>Open-Meteo's own privacy policy applies to what it keeps on its servers.<br>Please read it there.<br>Awaz Saathi is not responsible for that policy.</p>
-<p>Last updated: 28 November 2026.</p>
+<p>Last updated: 29 November 2026.</p>
 <button aria-describedby="hx-privacy-en-close" class="btn" id="privacy-en-close" type="button">Close and return to settings</button>
 <p class="hint" id="hx-privacy-en-close">दबाने पर पॉलिसी बंद होगी। फ़ोकस फिर अंग्रेज़ी पॉलिसी वाले बटन पर जाएगा।</p>
 </div>
@@ -4392,8 +4374,8 @@ function notify(sel, msg) {
 }
 function setMicBtn(on) {
   var b = $('#mic-btn');
-  b.textContent = on ? 'सुनना बंद करें' : 'बोलकर काम करें';
-  b.setAttribute('aria-label', on ? 'सुनना बंद करें' : 'बोलकर आदेश देने के लिए दबाएँ');
+  b.textContent = on ? 'सुनना बंद करो' : 'बोलकर निर्देश दो';
+  b.setAttribute('aria-label', on ? 'सुनना बंद करो' : 'बोलकर निर्देश दो');
   b.setAttribute('aria-pressed', on ? 'true' : 'false');
 }
 var curScreen = null;
@@ -4578,7 +4560,7 @@ function openAppNow(app) {
   notify('#mic-state', 'इस फ़ोन में ' + app.name + ' खोलने की सुविधा अभी उपलब्ध नहीं है।');
 }
 var COMMANDS = [
-  { w: ['नाम बदल', 'नाम लिख', 'मेरा नाम'], run: function () { goTo('h-myname', 'नाम बदलने वाला हिस्सा खुला है। पहला नाम लिखें और नाम सहेजें दबाएँ।'); } },
+  { w: ['नाम बदल', 'नाम लिख', 'मेरा नाम', 'साइन इन'], run: function () { goTo('h-myname', 'Google साइन-इन वाला हिस्सा खुला है। यहाँ नाम बदलने की सुविधा नहीं है। नाम आपके Google खाते से आता है।'); } },
   { w: ['स्क्रीन रिकॉर्ड', 'स्क्रीन'], run: function () { goTo('h-screen', 'स्क्रीन रिकॉर्डर वाला हिस्सा खुला है।'); } },
   { w: ['स्पीकर साफ़', 'स्पीकर क्लीनर'], run: function () { goTo('h-speaker', 'स्पीकर क्लीनर वाला हिस्सा खुला है। सफ़ाई शुरू करने के लिए "सफ़ाई शुरू करो" बटन दबाएँ।'); } },
   { w: ['किताब', 'बुक रीडर', 'बुक'], run: function () { goTo('h-book', 'बुक रीडर वाला हिस्सा खुला है। .txt फ़ाइल चुनें या पाठ चिपकाएँ।'); } },
@@ -4620,6 +4602,19 @@ function micStop() {
   setMicBtn(false);
   try { if (recog) recog.stop(); } catch (e) { /* पहले से बंद */ }
 }
+/* लिखा हुआ आदेश: "खोलें" बटन, कीबोर्ड का Go/Enter, और बोले हुए शब्द सब यहीं से उसी मिलान में जाते हैं */
+function cmdSubmit(ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  var inp = document.getElementById('cmd-input');
+  var t = inp ? oneLine(inp.value || '') : '';
+  if (!t) {
+    notify('#mic-state', 'पहले निर्देश लिखें, या "बोलकर निर्देश दो" दबाकर बोलें।');
+    if (inp) inp.focus();
+    return;
+  }
+  micDo(t);
+}
+$('#cmd-form').addEventListener('submit', cmdSubmit);
 function micStart() {
   if (!SRClass) { notify('#mic-state', MIC_NO); return; }
   if (micListening) { micStop(); return; }
@@ -4635,6 +4630,8 @@ function micStart() {
       micListening = false;
       setMicBtn(false);
       if (!t) { notify('#mic-state', 'आदेश समझ नहीं आया। फिर से बोलें।'); return; }
+      var inp = document.getElementById('cmd-input');
+      if (inp) inp.value = oneLine(t);
       micDo(t);
     };
     recog.onerror = function (ev) {
@@ -5635,10 +5632,6 @@ $('#timg-make').addEventListener('click', timgMake);
 $('#tpdf-make').addEventListener('click', tpdfMake);
 
 /* ---------- अभिवादन (समय के हिसाब से) और वैकल्पिक नाम (सिर्फ़ इसी फ़ोन में) ---------- */
-var NAMEKEY = 'awaz-saathi-name-v1';
-var NAMEASK = 'awaz-saathi-name-asked-v1';
-var nameMem = null;
-var askedMem = false;
 var GREET_HI = { morning: 'सुप्रभात', afternoon: 'शुभ दोपहर', evening: 'शुभ संध्या', night: 'शुभ रात्रि' };
 var GREET_EN = { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening', night: 'Good night' };
 var greetLast = '';
@@ -5656,48 +5649,9 @@ function isEnglishUI() { return (S.lang || '').indexOf('en') === 0; }
 function cleanName(s) {
   return oneLine(String(s || '').replace(/[<>"{}\[\]\\|\/@#$%^*=+_~0-9]/g, '')).slice(0, 40);
 }
-function readName() {
-  if (nameMem) return nameMem;
-  if (!storeOK) return null;
-  try {
-    var raw = window.localStorage.getItem(NAMEKEY);
-    if (!raw) return null;
-    var o = JSON.parse(raw);
-    if (!o || typeof o.first !== 'string') return null;
-    var n = { first: cleanName(o.first), last: cleanName(o.last) };
-    if (!n.first) return null;
-    nameMem = n;
-    return n;
-  } catch (e) { return null; }
-}
-/* 'saved' = फ़ोन में सहेजा; 'mem' = इसी बार के लिए; 'empty' = पहला नाम नहीं लिखा */
-function writeName(first, last) {
-  var o = { first: cleanName(first), last: cleanName(last) };
-  if (!o.first) return 'empty';
-  nameMem = o;
-  if (!storeOK) return 'mem';
-  try { window.localStorage.setItem(NAMEKEY, JSON.stringify(o)); return 'saved'; }
-  catch (e) { return 'mem'; }
-}
-function eraseName() {
-  nameMem = null;
-  if (!storeOK) return;
-  try { window.localStorage.removeItem(NAMEKEY); } catch (e) { /* फ़ोन में न हो तो ठीक */ }
-}
-function askedBefore() {
-  if (askedMem) return true;
-  if (!storeOK) return false;
-  try { return window.localStorage.getItem(NAMEASK) === '1'; } catch (e) { return false; }
-}
-function markAsked() {
-  askedMem = true;
-  if (!storeOK) return;
-  try { window.localStorage.setItem(NAMEASK, '1'); } catch (e) { /* ठीक है */ }
-}
 function fullName() {
-  var n = readName();
-  if (!n) return '';
-  return n.last ? n.first + ' ' + n.last : n.first;
+  /* Google साइन-इन से मिला नाम; सिर्फ़ इस चलते सत्र में याद रहता है, कहीं सेव नहीं होता */
+  return sessionName || '';
 }
 function greetText(d) {
   var band = greetBand(d);
@@ -5731,141 +5685,6 @@ function startGreetSpeech() {
   };
   evs.forEach(function (ev) { document.addEventListener(ev, onGesture, true); });
 }
-var SIGNKEY = 'awaz-saathi-signin-v1';
-var signMem = null;
-function cleanMail(v) { return String(v || '').trim().slice(0, 80); }
-function cleanPhone(v) { return String(v || '').replace(/[^0-9+]/g, '').slice(0, 16); }
-function validMail(v) { v = cleanMail(v); return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-function validPhone(v) { var p = cleanPhone(v); return !p || p.replace(/\D/g, '').length >= 10; }
-function readSignin() {
-  if (signMem) return signMem;
-  if (!storeOK) return null;
-  try {
-    var o = JSON.parse(window.localStorage.getItem(SIGNKEY) || 'null');
-    if (o && typeof o === 'object') { signMem = { email: cleanMail(o.email), phone: cleanPhone(o.phone) }; return signMem; }
-  } catch (e) { /* पढ़ न सकें तो खाली मानें */ }
-  return null;
-}
-/* 'saved' = फ़ोन में सहेजा; 'mem' = इसी बार के लिए; 'none' = दोनों खाली, पुराना साइन-इन हटा दिया */
-function writeSignin(email, phone) {
-  var o = { email: cleanMail(email), phone: cleanPhone(phone) };
-  if (!o.email && !o.phone) { eraseSignin(); return 'none'; }
-  signMem = o;
-  if (!storeOK) return 'mem';
-  try { window.localStorage.setItem(SIGNKEY, JSON.stringify(o)); return 'saved'; }
-  catch (e) { return 'mem'; }
-}
-function eraseSignin() {
-  signMem = null;
-  if (!storeOK) return;
-  try { window.localStorage.removeItem(SIGNKEY); } catch (e) { /* फ़ोन में न हो तो ठीक */ }
-}
-function fillSignFields() {
-  var s = readSignin();
-  ['#name-email', '#set-email'].forEach(function (q) { $(q).value = s ? s.email : ''; });
-  ['#name-phone', '#set-phone'].forEach(function (q) { $(q).value = s ? s.phone : ''; });
-}
-function signMsg(r) {
-  return r === 'saved' ? 'ईमेल और फ़ोन भी इसी फ़ोन में सहेज लिए गए हैं।' : (r === 'mem' ? 'ईमेल और फ़ोन इस बार के लिए रखे गए हैं।' : '');
-}
-function signCheck(emailSel, phoneSel, msgSel) {
-  if (validMail($(emailSel).value) && validPhone($(phoneSel).value)) return true;
-  var bad = validMail($(emailSel).value) ? phoneSel : emailSel;
-  $(msgSel).textContent = 'ईमेल या फ़ोन नंबर सही नहीं लगता। ईमेल जैसे नाम@gmail.com हो, और फ़ोन में दस अंक। या ये खाली छोड़ दें।';
-  say('ईमेल या फ़ोन नंबर सही नहीं लगता।');
-  $(bad).focus();
-  return false;
-}
-function gmailAvailable() {
-  return !!(window.AwazNative && typeof window.AwazNative.pickAccount === 'function');
-}
-function pickGmail(msgSel) {
-  window.__awGmailMsg = msgSel;
-  if (!gmailAvailable()) { $(msgSel).textContent = 'Gmail खाता इस फ़ोन पर अभी नहीं चुना जा सकता। ईमेल हाथ से लिखें।'; return; }
-  $(msgSel).textContent = 'फ़ोन का खाता चुनने की स्क्रीन खुल रही है।';
-  try { window.AwazNative.pickAccount(); }
-  catch (e) { $(msgSel).textContent = 'Gmail खाता अभी नहीं चुना जा सका। ईमेल हाथ से लिखें।'; }
-}
-window.awazAccountPicked = function (email) {
-  var msgSel = window.__awGmailMsg || '#name-msg';
-  if (!email) { $(msgSel).textContent = 'कोई खाता नहीं चुना गया। ईमेल हाथ से लिखें।'; return; }
-  var clean = cleanMail(email);
-  $('#name-email').value = clean;
-  $('#set-email').value = clean;
-  $(msgSel).textContent = 'Gmail पता भर दिया गया है: ' + clean + '। अब नाम सहेजें दबाएँ।';
-};
-function showNamePanelIfFirst() {
-  if (readName() || askedBefore()) return;
-  $('#name-panel').hidden = false;
-}
-function fillNameFields() {
-  var n = readName();
-  $('#set-name-first').value = n ? n.first : '';
-  $('#set-name-last').value = n ? n.last : '';
-}
-function showNameNow() {
-  $('#set-name-now').textContent = readName() ? 'अभी आपका नाम सहेजा है: ' + fullName() + '।' : 'अभी कोई नाम सहेजा नहीं है।';
-}
-function nameSavedMsg(r) {
-  return r === 'saved' ? 'नाम सहेज लिया गया है। अभिवादन अब आपके नाम से है।' : 'नाम इस बार के लिए रखा गया है। यह फ़ोन इसे सहेज नहीं सकता।';
-}
-
-$('#name-save').addEventListener('click', function () {
-  if (!signCheck('#name-email', '#name-phone', '#name-msg')) return;
-  var r = writeName($('#name-first').value, $('#name-last').value);
-  if (r === 'empty') {
-    $('#name-msg').textContent = 'पहला नाम लिखें। नाम तभी सहेजा जाएगा।';
-    say('पहला नाम लिखें।');
-    $('#name-first').focus();
-    return;
-  }
-  var sr = writeSignin($('#name-email').value, $('#name-phone').value);
-  markAsked();
-  $('#name-panel').hidden = true;
-  renderGreeting();
-  fillNameFields();
-  fillSignFields();
-  showNameNow();
-  $('#greet').focus();
-  notify('#mic-state', nameSavedMsg(r) + ' ' + signMsg(sr));
-});
-$('#name-gmail').addEventListener('click', function () { pickGmail('#name-msg'); });
-$('#set-gmail').addEventListener('click', function () { pickGmail('#set-name-msg'); });
-$('#name-skip').addEventListener('click', function () {
-  markAsked();
-  $('#name-panel').hidden = true;
-  renderGreeting();
-  $('#greet').focus();
-  notify('#mic-state', 'ठीक है, नाम नहीं लिखा गया। अभिवादन बिना नाम के है।');
-});
-$('#set-name-save').addEventListener('click', function () {
-  if (!signCheck('#set-email', '#set-phone', '#set-name-msg')) return;
-  var r = writeName($('#set-name-first').value, $('#set-name-last').value);
-  if (r === 'empty') {
-    $('#set-name-msg').textContent = 'पहला नाम लिखें। नाम सहेजा नहीं गया।';
-    say('पहला नाम लिखें।');
-    $('#set-name-first').focus();
-    return;
-  }
-  var sr = writeSignin($('#set-email').value, $('#set-phone').value);
-  markAsked();
-  $('#name-panel').hidden = true;
-  fillNameFields();
-  fillSignFields();
-  showNameNow();
-  renderGreeting();
-  notify('#set-name-msg', nameSavedMsg(r) + ' ' + signMsg(sr));
-});
-$('#set-name-del').addEventListener('click', function () {
-  eraseName();
-  eraseSignin();
-  markAsked();
-  fillNameFields();
-  fillSignFields();
-  showNameNow();
-  renderGreeting();
-  notify('#set-name-msg', 'नाम, ईमेल और फ़ोन मिटा दिए गए हैं। अभिवादन बिना नाम के है।');
-});
 $('#set-lang').addEventListener('change', renderGreeting);
 
 /* समय बदले तो अभिवादन भी बदले */
@@ -5873,13 +5692,84 @@ setInterval(function () {
   if (greetBand(new Date()) !== greetLast) renderGreeting();
 }, 60000);
 
-renderGreeting();
-fillNameFields();
-showNameNow();
-fillSignFields();
-if (!gmailAvailable()) { $('#name-gmail').hidden = true; $('#set-gmail').hidden = true; }
-showNamePanelIfFirst();
-startGreetSpeech();
+/* ===== Google साइन-इन: ऐप में ही. इसके बिना ऐप आगे नहीं चलता ===== */
+var OLD_KEYS = ['awaz-saathi-name-v1', 'awaz-saathi-name-asked-v1', 'awaz-saathi-signin-v1'];
+var sessionName = '';
+var gateTimer = null;
+var GATE_ERR = {
+  no_play: 'इस फ़ोन में Google Play सेवाएँ नहीं मिलीं। Play Store से Google Play सेवाएँ अपडेट करें, फिर दोबारा कोशिश करें।',
+  cancelled: 'साइन-इन रद्द हो गया। फिर से साइन इन करने के लिए बटन दबाएँ।',
+  no_account: 'इस फ़ोन में कोई Google खाता नहीं मिला। फ़ोन की सेटिंग में Google खाता जोड़ें, फिर दोबारा कोशिश करें।',
+  failed: 'साइन-इन नहीं हो सका। इंटरनेट जाँचें और फिर से कोशिश करें।',
+  timeout: 'जवाब आने में देर हो रही है। इंटरनेट जाँचें और फिर से कोशिश करें।',
+  nobridge: 'Google साइन-इन सिर्फ़ आवाज़ साथी ऐप में काम करता है। ऐप से खोलें।'
+};
+function clearOldSaved() {
+  OLD_KEYS.forEach(function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* ठीक है */ } });
+}
+function bridgeHas(fn) { return !!(window.AwazNative && typeof window.AwazNative[fn] === 'function'); }
+/* पहले से साइन-इन हो तो {name}, वरना null */
+function readSessionUser() {
+  if (!bridgeHas('getSignedInUser')) return null;
+  try {
+    var raw = window.AwazNative.getSignedInUser();
+    if (!raw) return null;
+    var o = JSON.parse(raw);
+    return { name: cleanName(o && o.name) };
+  } catch (e) { return null; }
+}
+function setGateOpen(open) {
+  var g = $('#auth-gate');
+  g.hidden = !open;
+  Array.prototype.forEach.call(document.body.children, function (el) {
+    if (el === g || el.tagName === 'SCRIPT') return;
+    if (open) { el.setAttribute('inert', ''); } else { el.removeAttribute('inert'); }
+  });
+}
+function gateFail(code) {
+  clearTimeout(gateTimer);
+  $('#gate-signin').disabled = false;
+  $('#gate-msg').textContent = GATE_ERR[code] || GATE_ERR.failed;
+}
+function startGoogleSignIn() {
+  if (!bridgeHas('googleSignIn')) { $('#gate-msg').textContent = GATE_ERR.nobridge; return; }
+  $('#gate-signin').disabled = true;
+  $('#gate-msg').textContent = 'Google खाता खुल रहा है। कृपया रुकें।';
+  clearTimeout(gateTimer);
+  gateTimer = setTimeout(function () { gateFail('timeout'); }, 120000);
+  try { window.AwazNative.googleSignIn(); } catch (e) { gateFail('failed'); }
+}
+window.awazGoogleResult = function (r) {
+  if (!r) return;
+  if (r.code === 'ok') { gateDone(r.name || ''); return; }
+  gateFail(r.code);
+};
+/* नाम थोड़ी देर दिखाकर पेज खोलें */
+function gateDone(name) {
+  clearTimeout(gateTimer);
+  sessionName = cleanName(name);
+  $('#gate-signin').disabled = true;
+  $('#gate-msg').textContent = sessionName ? 'नमस्ते, ' + sessionName + '! आप साइन इन हो गए हैं।' : 'आप साइन इन हो गए हैं।';
+  setTimeout(function () {
+    setGateOpen(false);
+    renderGreeting();
+    $('#greet').focus();
+    startGreetSpeech();
+  }, 2500);
+}
+$('#gate-signin').addEventListener('click', startGoogleSignIn);
+clearOldSaved();
+var who = readSessionUser();
+if (who) {
+  sessionName = who.name;
+  renderGreeting();
+  startGreetSpeech();
+} else {
+  setGateOpen(true);
+  renderGreeting();
+  setTimeout(function () { $('#gate-title').focus(); }, 200);
+}
+
 
 /* ---------- खेल: आठ खेल, पूरी तरह फ़ोन में और बिना इंटरनेट के ---------- */
 (function () {
