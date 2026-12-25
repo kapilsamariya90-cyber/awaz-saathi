@@ -23,6 +23,7 @@ hr { margin: 2em 0; }
 <p>संस्करण 1.9 में मुख्य स्क्रीन पर &quot;फ़ोन कंट्रोल&quot; बटन दबाते ही फ़ोन कंट्रोल सीधे शुरू हो जाता है, बिना पुष्टि की स्क्रीन के। फ़ोन कंट्रोल चालू रहते हुए माइक्रोफ़ोन लगातार सुनता है। उसे बोलकर रोका जा सकता है।</p>
 <p>संस्करण 1.10 में आवाज़ चुनने की सुविधा है: Ananya, Aryan, ElevenLabs या Google। नई इंस्टॉल में Google चुना होता है। चुनी हुई आवाज़ फ़ोन पर सहेजी जाती है।</p>
 <p>संस्करण 1.11 में आवाज़ों की सूची का शीर्षक &quot;Voices&quot; है। इससे डेटा के उपयोग में कोई बदलाव नहीं हुआ।</p>
+<p>संस्करण 1.12 से Ananya, Aryan या ElevenLabs चुने होने पर बोले जाने वाले शब्दों के साथ चुनी हुई आवाज़ का नाम भी Stonic के सर्वर को भेजा जाता है, ताकि सर्वर वही आवाज़ बना सके। Google चुने होने पर सर्वर को आवाज़ के लिए कुछ नहीं भेजा जाता।</p>
 <h2>2. ऐप क्या माँगता है</h2>
 <ul>
 <li>ऐप को माइक्रोफ़ोन की अनुमति चाहिए, ताकि आपकी आवाज़ सुनी जा सके। फ़ोन कंट्रोल में यही अनुमति उस समय काम आती है जब फ़ोन कंट्रोल चालू रहता है और माइक्रोफ़ोन आपकी बात सुनता है।</li>
@@ -49,7 +50,7 @@ hr { margin: 2em 0; }
 <ul>
 <li>आपके सवाल का लिखा हुआ पाठ (text) भेजा जाता है। उसके साथ आपकी याद-सूची और आख़िरी कुछ संदेश भी भेजे जाते हैं। ये जवाब बनाने वाली AI सेवा को जाते हैं।</li>
 <li>जवाब का पाठ आवाज़ में बदलने के लिए एक आवाज़ सेवा (voice service) को भेजा जाता है।</li>
-<li>Ananya, Aryan या ElevenLabs चुने होने पर बोले जाने वाले शब्द आवाज़ बनाने के लिए Stonic के सर्वर को भेजे जाते हैं, और वहाँ से आवाज़ (MP3) लौटती है। Google चुनने पर शब्द फ़ोन पर ही रहते हैं और फ़ोन की अपनी आवाज़ से बोले जाते हैं।</li>
+<li>Ananya, Aryan या ElevenLabs चुने होने पर बोले जाने वाले शब्द, और चुनी हुई आवाज़ का नाम (Ananya, Aryan या ElevenLabs), आवाज़ बनाने के लिए Stonic के सर्वर को भेजे जाते हैं, और वहाँ से आवाज़ (MP3) लौटती है। अगर चुनी हुई आवाज़ सर्वर पर उपलब्ध न हो, तो सर्वर दूसरी मुफ़्त आवाज़ से बोल सकता है। Google चुनने पर शब्द फ़ोन पर ही रहते हैं और फ़ोन की अपनी आवाज़ से बोले जाते हैं।</li>
 <li>आपकी बोली हुई बात को लिखे पाठ में बदलने का काम आपके फ़ोन का स्पीच-पहचान सिस्टम करता है।</li>
 <li>साइट की नीति के अनुसार, सर्वर आपका नाम, फ़ोन नंबर, ईमेल या पता नहीं माँगता और न सहेजता है। सर्वर पर आपकी याद-सूची भी नहीं रखी जाती।</li>
 <li>AI और आवाज़ सेवाएँ बाहरी सेवाएँ हैं। उनकी अपनी नीति भी लागू हो सकती है। उनके नाम इस नीति में नहीं लिखे गए हैं।</li>
@@ -124,6 +125,7 @@ hr { margin: 2em 0; }
 <p>From version 1.9, the &quot;Phone control&quot; button on the main screen starts phone control at once, with no confirmation screen. While phone control is on, the microphone listens continuously. You can stop it by voice.</p>
 <p>From version 1.10, you can choose the voice: Ananya, Aryan, ElevenLabs or Google. New installs use Google. The chosen voice is saved on your phone.</p>
 <p>From version 1.11, the voice list heading reads &quot;Voices&quot;. This does not change what data is used.</p>
+<p>From version 1.12, when Ananya, Aryan or ElevenLabs is chosen, the name of the chosen voice is sent to the Stonic server together with the words to be spoken, so that the server can make that voice. When Google is chosen, nothing is sent to the server for the voice.</p>
 <h2>2. What the app asks for</h2>
 <ul>
 <li>The app needs microphone permission, so it can hear your voice. For phone control, this permission is used while phone control is on and the microphone hears what you say.</li>
@@ -150,7 +152,7 @@ hr { margin: 2em 0; }
 <ul>
 <li>The text of your question is sent to the AI service that writes the answer. Your memory list and the last few messages are sent with it.</li>
 <li>The text of the answer is sent to a voice service, so it can be spoken to you.</li>
-<li>If Ananya, Aryan or ElevenLabs is chosen, the words to be spoken are sent to the Stonic server, which makes them into audio (MP3) and sends it back. If Google is chosen, the words stay on your phone and are spoken by the phone&#x27;s own voice.</li>
+<li>If Ananya, Aryan or ElevenLabs is chosen, the words to be spoken and the name of the chosen voice (Ananya, Aryan or ElevenLabs) are sent to the Stonic server, which makes them into audio (MP3) and sends it back. If the chosen voice is not available on the server, the server may speak with another free voice. If Google is chosen, the words stay on your phone and are spoken by the phone&#x27;s own voice.</li>
 <li>Your spoken words are turned into text by your phone&#x27;s speech recognition.</li>
 <li>According to the site&#x27;s policy, the server does not ask for or keep your name, phone number, email or address. The server does not keep your memory list.</li>
 <li>The AI and voice services are outside services. Their own policies may also apply. Their names are not written in this policy.</li>
