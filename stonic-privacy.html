@@ -25,6 +25,7 @@ hr { margin: 2em 0; }
 <p>संस्करण 1.11 में आवाज़ों की सूची का शीर्षक &quot;Voices&quot; है। इससे डेटा के उपयोग में कोई बदलाव नहीं हुआ।</p>
 <p>संस्करण 1.12 से Ananya, Aryan या ElevenLabs चुने होने पर बोले जाने वाले शब्दों के साथ चुनी हुई आवाज़ का नाम भी Stonic के सर्वर को भेजा जाता है, ताकि सर्वर वही आवाज़ बना सके। Google चुने होने पर सर्वर को आवाज़ के लिए कुछ नहीं भेजा जाता।</p>
 <p>संस्करण 1.13 में ऐप आपके बोलकर बताए गए काम के लिए तय सूची की कुछ ऐप खोल सकता है: WhatsApp, Telegram, Facebook, Instagram, Google Pay, PhonePe, Paytm, YouTube, Gmail, Chrome और Settings। ऐप खुलने के बाद उसकी स्क्रीन का पाठ पहले की तरह काम के लिए पढ़ा जाता है। इससे फ़ोन पर कोई नई जानकारी सहेजी नहीं जाती।</p>
+<p>संस्करण 1.14 में माइक्रोफ़ोन चैट स्क्रीन पर अपने आप नहीं खुलता, केवल बटन दबाने पर खुलता है। फ़ोन कंट्रोल स्क्रीन पर माइक अपने आप खुलता है और ऐप पहले बोलकर बताता है। अगर कोई ऐप फ़ोन पर न मिले, तो ऐप Play Store से उसे इंस्टॉल करने की कोशिश आपकी हाँ के बाद ही करता है। भुगतान की स्क्रीन पर ऐप रकम और जानकारी भर सकता है और भुगतान बटन दबा सकता है, पर केवल आपकी हाँ के बाद, और उसके बाद रुक जाता है। फ़ोन कंट्रोल स्क्रीन की भाषा (हिंदी या अंग्रेज़ी) आपकी पसंद से फ़ोन पर सहेजी जाती है।</p>
 <h2>2. ऐप क्या माँगता है</h2>
 <ul>
 <li>ऐप को माइक्रोफ़ोन की अनुमति चाहिए, ताकि आपकी आवाज़ सुनी जा सके। फ़ोन कंट्रोल में यही अनुमति उस समय काम आती है जब फ़ोन कंट्रोल चालू रहता है और माइक्रोफ़ोन आपकी बात सुनता है।</li>
@@ -64,6 +65,7 @@ hr { margin: 2em 0; }
 <li>फ़ोन कंट्रोल चालू हो और कोई काम न चल रहा हो, तो आपकी बोली हुई हर बात काम का निर्देश माना जाती है और सर्वर को भेजी जाती है। काम चलते समय बोली हुई बात में केवल रुकने के शब्द देखे जाते हैं। बाकी बात सर्वर को नहीं जाती।</li>
 <li>जब ऐप आपसे कोई सवाल पूछता है, तो आपका जवाब (चाहे बोला हुआ हो या लिखा हुआ) पाठ के रूप में उसी काम के साथ सर्वर को भेजा जाता है। बोला हुआ जवाब फ़ोन का स्पीच-पहचान सिस्टम पाठ में बदलता है।</li>
 <li>यह जानकारी केवल उस काम के लिए जाती है, और केवल तब जब आप फ़ोन कंट्रोल शुरू करते हैं।</li>
+<li>फ़ोन कंट्रोल में हर कदम पर चुनी हुई भाषा (हिंदी या अंग्रेज़ी) का नाम भी सर्वर को भेजा जाता है।</li>
 <li>अगर आप &quot;सर्वर को स्क्रीन न भेजें&quot; चालू रखते हैं, तो स्क्रीन का पाठ बाहर नहीं जाता। तब ऐप फ़ोन पर ही मिलान करके एक बटन दबाता है। इससे सुविधा सीमित रहती है।</li>
 </ul>
 <h2>5. माइक्रोफ़ोन कब सुनता है</h2>
@@ -83,13 +85,17 @@ hr { margin: 2em 0; }
 <li>ऐप खुला हो और कोई काम न चल रहा हो, तो &quot;फ़ोन कंट्रोल करो और इस ऐप में यह करो&quot; जैसा बोलने पर फ़ोन कंट्रोल शुरू होता है और वह काम होता है।</li>
 <li>चालू किए बिना ऐप दूसरी ऐप की स्क्रीन नहीं पढ़ता।</li>
 <li>फ़ोन कंट्रोल में ऐप बोलकर बताई गई ऐप केवल उसी तय सूची से खोलता है। खोलने के बाद उसकी स्क्रीन पढ़ी जाती है। कोई कदम फ़ेल हो तो ऐप बोलकर बताता है कि कौन सा कदम फ़ेल हुआ।</li>
+<li>कोई ऐप फ़ोन पर न मिले तो ऐप आपसे पूछता है कि क्या उसे Play Store से इंस्टॉल करने की कोशिश करूँ। केवल आपके &quot;हाँ&quot; कहने पर Play Store में उस ऐप का पेज खुलता है, और इंस्टॉल का बटन ऐप दबाता है। इंस्टॉल से पहले फिर &quot;हाँ&quot; पूछा जाता है। &quot;नहीं&quot; कहने पर कुछ नहीं होता।</li>
+<li>भुगतान की स्क्रीन पर ऐप रकम और जानकारी भर सकता है और भुगतान बटन दबा सकता है, पर केवल आपकी हाँ के बाद। भुगतान बटन दबाने के बाद ऐप रुक जाता है। आगे का काम, जैसे UPI पिन, आप खुद करते हैं।</li>
+<li>ऐप UPI पिन न माँगता है, न भरता है, न दबाता है। पिन वाली स्क्रीन दिखे तो ऐप वहीं रुक जाता है, और वह स्क्रीन सर्वर को नहीं भेजी जाती।</li>
+<li>भुगतान के बाद स्क्रीनशॉट अपने नंबर पर भेजने की सुविधा इस संस्करण में नहीं है। ऐप स्क्रीनशॉट नहीं लेता और कुछ नहीं भेजता।</li>
 <li>यह दूसरी ऐप में केवल वही करता है जो आपने कहा है, और एक-एक कदम में।</li>
 <li>ऐप कोई सवाल पूछे, तो वह उसे बोलकर सुनाता है। फिर आप उसका जवाब बोलकर दे सकते हैं। बोलने का मौका न मिले या आवाज़ साफ़ न सुनाई दे, तो स्क्रीन पर लिखने का खाना आता है, और आप वहाँ लिखकर भेज सकते हैं।</li>
 <li>जवाब न बोला जाए और न लिखा जाए, तो ऐप इसे &quot;नहीं&quot; नहीं मानता। वह काम रोक देता है और कुछ नहीं करता।</li>
 <li>बड़े कदमों से पहले ऐप &quot;हाँ&quot; या &quot;नहीं&quot; वाले बटन दिखाकर पूछता है। दस सेकंड में जवाब न मिले तो यह &quot;नहीं&quot; माना जाता है।</li>
 <li>पैसे भेजना या भुगतान, संदेश भेजना, कुछ मिटाना या हटाना, खाता या पासवर्ड बदलना, अनुमति देना, ऐप इंस्टॉल या हटाना, शर्तें मानना, फ़ोन कॉल करना या ब्लॉक करना, इन सबसे पहले ऐप आपसे पूछता है।</li>
 <li>पासवर्ड वाली जगह को ऐप न पढ़ता है, न भरता है, न भेजता है।</li>
-<li>भुगतान की स्क्रीन, पासवर्ड वाली जगह या सिस्टम की अनुमति वाली स्क्रीन आए तो ऐप खुद रुक जाता है।</li>
+<li>पासवर्ड वाली जगह, सिस्टम की अनुमति वाली स्क्रीन, या UPI पिन वाली स्क्रीन आए तो ऐप खुद रुक जाता है।</li>
 <li>रोकने के लिए बोलें &quot;रुक जाओ&quot; या &quot;स्टोनिक स्क्रीन कंट्रोल बंद करो&quot;, या सूचना में &quot;रोकें&quot; दबाएँ, या वॉल्यूम नीचे वाला बटन देर तक दबाएँ।</li>
 </ul>
 <h2>7. संपर्क के बटन</h2>
@@ -129,6 +135,7 @@ hr { margin: 2em 0; }
 <p>From version 1.11, the voice list heading reads &quot;Voices&quot;. This does not change what data is used.</p>
 <p>From version 1.12, when Ananya, Aryan or ElevenLabs is chosen, the name of the chosen voice is sent to the Stonic server together with the words to be spoken, so that the server can make that voice. When Google is chosen, nothing is sent to the server for the voice.</p>
 <p>From version 1.13, the app can open apps from a fixed list that you name by voice: WhatsApp, Telegram, Facebook, Instagram, Google Pay, PhonePe, Paytm, YouTube, Gmail, Chrome and Settings. After an app opens, its screen text is read for the task, as before. No new data is stored on your phone.</p>
+<p>From version 1.14, the microphone does not open by itself on the chat screen; it opens only when you press the button there. On the phone control screen the microphone opens by itself, and the app speaks first. If an app is not on your phone, the app asks you before it tries to install it from the Play Store. On a payment screen the app may fill in the amount and details and press the Pay button, but only after your yes, and then it stops. Your language choice (Hindi or English) for the phone control screen is saved on your phone.</p>
 <h2>2. What the app asks for</h2>
 <ul>
 <li>The app needs microphone permission, so it can hear your voice. For phone control, this permission is used while phone control is on and the microphone hears what you say.</li>
@@ -168,6 +175,7 @@ hr { margin: 2em 0; }
 <li>When phone control is on and no task is running, every sentence you say is taken as a task request and sent to the server. While a task runs, your speech is checked only for stop words. Other speech is not sent.</li>
 <li>When the app asks you something, your answer (spoken or typed) is sent to the site&#x27;s server as text, together with that task. Your spoken answer is turned into text by your phone&#x27;s speech recognition first.</li>
 <li>This information is sent only for that task, and only when you have started phone control.</li>
+<li>In phone control, the chosen language (Hindi or English) is also sent to the server with each step.</li>
 <li>If you keep &quot;do not send screen text to the server&quot; on, no screen text leaves the phone. The app then matches the button on the phone itself and presses one button. This makes the feature more limited.</li>
 </ul>
 <h2>5. When the microphone listens</h2>
@@ -186,12 +194,16 @@ hr { margin: 2em 0; }
 <li>If the Accessibility or microphone permission is missing, the app opens the phone control settings screen instead.</li>
 <li>In the other app it does only what you asked, one step at a time.</li>
 <li>In phone control, the app opens only an app from the fixed list, when you name it. After it opens, its screen is read. If a step fails, the app says out loud which step failed.</li>
+<li>If an app is not on your phone, the app asks whether to try installing it from the Play Store. The Play Store page for that app opens only after you say yes, and the app presses the Install button. Before installing, it asks &quot;yes&quot; again. If you say &quot;no&quot;, nothing happens.</li>
+<li>On a payment screen the app may fill in the amount and details and press the Pay button, but only after your yes. After the Pay button is pressed, the app stops. The rest, such as the UPI PIN, you do yourself.</li>
+<li>The app never asks for, types or presses a UPI PIN. If a PIN screen appears, the app stops there, and that screen is not sent to the server.</li>
+<li>Sending a screenshot of the payment screen to your own number is not available in this version. The app does not take screenshots and does not send anything.</li>
 <li>If the app asks you a question, it speaks the question. You can answer by voice. If it does not hear a voice answer, a box for typing your answer appears on the screen, and you can type it and send it.</li>
 <li>If no answer is given, by voice or by typing, the app treats it as &quot;no&quot; and stops the task. It does nothing further.</li>
 <li>Before every big step it asks you, and you press the &quot;हाँ&quot; (yes) or &quot;नहीं&quot; (no) button. If there is no answer within 10 seconds, it takes &quot;नहीं&quot;.</li>
 <li>Before paying or sending a payment, sending a message, deleting or removing anything, changing an account or password, giving a permission, installing or uninstalling an app, accepting terms, or making or blocking a phone call, it asks you first.</li>
 <li>The app never reads, types or sends anything in a password field.</li>
-<li>If a payment screen, a password field or a system permission screen appears, the app stops by itself.</li>
+<li>If a password field, a system permission screen or a UPI PIN screen appears, the app stops by itself.</li>
 <li>To stop, say a stop phrase, press &quot;Stop&quot; in the notification, or press and hold the volume-down button.</li>
 </ul>
 <h2>7. Contact buttons</h2>
