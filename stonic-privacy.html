@@ -20,12 +20,15 @@ hr { margin: 2em 0; }
 <p>स्टोनिक एआई एक Android ऐप है। यह ऐप आपके फ़ोन में स्टोनिक एआई की वेब साइट https://stonic-ai-kapilsamariya90.vercel.app/ को पूरी स्क्रीन पर खोलता है। आप बोलकर सवाल पूछते हैं और जवाब आवाज़ में सुनते हैं।</p>
 <p>संस्करण 1.7 से इसमें फ़ोन कंट्रोल भी है। इसमें आप बोलकर या लिखकर बताते हैं कि दूसरी ऐप में क्या करना है, और यह ऐप उस ऐप की स्क्रीन पढ़कर एक-एक कदम में बटन दबाता है। यह सहायता के लिए बनाया गया है, उन लोगों के लिए जो बिना सहारे टचस्क्रीन ऐप नहीं चला पाते।</p>
 <p>संस्करण 1.8 में फ़ोन कंट्रोल के दौरान अगर ऐप कोई सवाल पूछे, तो आप उसका जवाब बोलकर या लिखकर दे सकते हैं।</p>
+<p>संस्करण 1.9 में मुख्य स्क्रीन पर &quot;फ़ोन कंट्रोल&quot; बटन दबाते ही फ़ोन कंट्रोल सीधे शुरू हो जाता है, बिना पुष्टि की स्क्रीन के। फ़ोन कंट्रोल चालू रहते हुए माइक्रोफ़ोन लगातार सुनता है। उसे बोलकर रोका जा सकता है।</p>
+<p>संस्करण 1.10 में आवाज़ चुनने की सुविधा है: Ananya, Aryan, ElevenLabs या Google। नई इंस्टॉल में Google चुना होता है। चुनी हुई आवाज़ फ़ोन पर सहेजी जाती है।</p>
+<p>संस्करण 1.11 में आवाज़ों की सूची का शीर्षक &quot;Voices&quot; है। इससे डेटा के उपयोग में कोई बदलाव नहीं हुआ।</p>
 <h2>2. ऐप क्या माँगता है</h2>
 <ul>
-<li>ऐप को माइक्रोफ़ोन की अनुमति चाहिए, ताकि आपकी आवाज़ सुनी जा सके। फ़ोन कंट्रोल में यही अनुमति उस समय काम आती है जब ऐप कोई सवाल पूछकर आपका बोला हुआ जवाब सुनता है।</li>
+<li>ऐप को माइक्रोफ़ोन की अनुमति चाहिए, ताकि आपकी आवाज़ सुनी जा सके। फ़ोन कंट्रोल में यही अनुमति उस समय काम आती है जब फ़ोन कंट्रोल चालू रहता है और माइक्रोफ़ोन आपकी बात सुनता है।</li>
 <li>ऐप इंटरनेट इस्तेमाल करता है, क्योंकि जवाब इंटरनेट से आते हैं।</li>
 <li>फ़ोन कंट्रोल के लिए सुलभता सेवा (Accessibility) की अनुमति। इसे आप फ़ोन की सुलभता सेटिंग में खुद चालू करते हैं। इसके बिना ऐप दूसरी ऐप की स्क्रीन नहीं पढ़ता।</li>
-<li>सूचना (notification) की अनुमति, ताकि फ़ोन कंट्रोल चलते समय &quot;रोकें&quot; बटन दिखे।</li>
+<li>सूचना (notification) की अनुमति, ताकि फ़ोन कंट्रोल चलते समय सूचना में &quot;माइक चालू&quot; और &quot;रोकें&quot; बटन दिखे। इससे आपको पता रहता है कि माइक्रोफ़ोन सुन रहा है।</li>
 <li>ऐप अपना कोई खाता (account) नहीं माँगता। नाम, फ़ोन नंबर, ईमेल या पता नहीं माँगा जाता।</li>
 <li>ऐप में कोई विज्ञापन नहीं है। कोई ट्रैकिंग या एनालिटिक्स (analytics) नहीं है।</li>
 </ul>
@@ -33,9 +36,11 @@ hr { margin: 2em 0; }
 <p>ये जानकारी सिर्फ़ आपके फ़ोन पर रहती है:</p>
 <ul>
 <li>आपकी भाषा की पसंद (हिंदी या अंग्रेज़ी)।</li>
-<li>आपकी आवाज़ की पसंद (महिला या पुरुष)।</li>
+<li>आपकी आवाज़ की पसंद (Ananya, Aryan, ElevenLabs या Google)।</li>
+<li>Ananya और Aryan की शुरुआती आवाज़ की रिकॉर्डिंग, जो सर्वर से एक बार डाउनलोड होकर फ़ोन पर रहती है।</li>
 <li>बातचीत से बनी एक छोटी याद-सूची, जैसे शहर या पसंद।</li>
 <li>बातचीत के आख़िरी कुछ संदेश।</li>
+<li>फ़ोन कंट्रोल की पहली बार की सूचना देखी गई है, यह बात भी फ़ोन पर याद रखी जाती है, ताकि वह बार-बार न दिखे।</li>
 </ul>
 <p>फ़ोन कंट्रोल का काम चलते समय स्क्रीन का पाठ, कदमों का हिसाब और आपके दिए हुए जवाब केवल ऐप की अस्थायी मेमोरी में रहते हैं। काम खत्म होने पर यह फ़ोन से हट जाता है। इसे फ़ोन पर स्थायी रूप से सहेजा नहीं जाता।</p>
 <p>इसे &quot;सब कुछ भूल जाओ&quot; बटन से मिटाया जा सकता है। या फ़ोन की सेटिंग में जाकर इस ऐप का डेटा साफ़ किया जा सकता है।</p>
@@ -44,6 +49,7 @@ hr { margin: 2em 0; }
 <ul>
 <li>आपके सवाल का लिखा हुआ पाठ (text) भेजा जाता है। उसके साथ आपकी याद-सूची और आख़िरी कुछ संदेश भी भेजे जाते हैं। ये जवाब बनाने वाली AI सेवा को जाते हैं।</li>
 <li>जवाब का पाठ आवाज़ में बदलने के लिए एक आवाज़ सेवा (voice service) को भेजा जाता है।</li>
+<li>Ananya, Aryan या ElevenLabs चुने होने पर बोले जाने वाले शब्द आवाज़ बनाने के लिए Stonic के सर्वर को भेजे जाते हैं, और वहाँ से आवाज़ (MP3) लौटती है। Google चुनने पर शब्द फ़ोन पर ही रहते हैं और फ़ोन की अपनी आवाज़ से बोले जाते हैं।</li>
 <li>आपकी बोली हुई बात को लिखे पाठ में बदलने का काम आपके फ़ोन का स्पीच-पहचान सिस्टम करता है।</li>
 <li>साइट की नीति के अनुसार, सर्वर आपका नाम, फ़ोन नंबर, ईमेल या पता नहीं माँगता और न सहेजता है। सर्वर पर आपकी याद-सूची भी नहीं रखी जाती।</li>
 <li>AI और आवाज़ सेवाएँ बाहरी सेवाएँ हैं। उनकी अपनी नीति भी लागू हो सकती है। उनके नाम इस नीति में नहीं लिखे गए हैं।</li>
@@ -53,20 +59,27 @@ hr { margin: 2em 0; }
 <ul>
 <li>उस समय खुली दूसरी ऐप की स्क्रीन का पाठ साइट के सर्वर को भेजा जाता है: बटनों, खानों और लेबलों के शब्द, और स्क्रीन का शीर्षक। पासवर्ड वाली जगह का कुछ नहीं भेजा जाता।</li>
 <li>आपका कहा हुआ काम (जैसे &quot;बैलेंस देखो&quot;) और उस काम के पिछले कदम भी भेजे जाते हैं।</li>
+<li>फ़ोन कंट्रोल चालू हो और कोई काम न चल रहा हो, तो आपकी बोली हुई हर बात काम का निर्देश माना जाती है और सर्वर को भेजी जाती है। काम चलते समय बोली हुई बात में केवल रुकने के शब्द देखे जाते हैं। बाकी बात सर्वर को नहीं जाती।</li>
 <li>जब ऐप आपसे कोई सवाल पूछता है, तो आपका जवाब (चाहे बोला हुआ हो या लिखा हुआ) पाठ के रूप में उसी काम के साथ सर्वर को भेजा जाता है। बोला हुआ जवाब फ़ोन का स्पीच-पहचान सिस्टम पाठ में बदलता है।</li>
 <li>यह जानकारी केवल उस काम के लिए जाती है, और केवल तब जब आप फ़ोन कंट्रोल शुरू करते हैं।</li>
 <li>अगर आप &quot;सर्वर को स्क्रीन न भेजें&quot; चालू रखते हैं, तो स्क्रीन का पाठ बाहर नहीं जाता। तब ऐप फ़ोन पर ही मिलान करके एक बटन दबाता है। इससे सुविधा सीमित रहती है।</li>
 </ul>
 <h2>5. माइक्रोफ़ोन कब सुनता है</h2>
 <ul>
-<li>माइक्रोफ़ोन सिर्फ़ तब सुनता है जब आप बोलने का बटन दबाते हैं।</li>
-<li>&quot;लगातार बातचीत&quot; चालू हो तो जवाब के बाद माइक्रोफ़ोन अपने आप फिर खुल सकता है।</li>
-<li>फ़ोन कंट्रोल के दौरान माइक्रोफ़ोन तभी सुनता है जब ऐप आपसे कोई सवाल पूछे। वह आपका जवाब सुनने के लिए थोड़ी देर सुनता है। इसके बाद बंद हो जाता है।</li>
+<li>ऐप में बोलने का बटन दबाने पर माइक्रोफ़ोन सुनता है।</li>
+<li>फ़ोन कंट्रोल चालू रहते समय माइक्रोफ़ोन लगातार सुनता है। जब Stonic खुद बोल रहा हो, तब वह नहीं सुनता, ताकि अपनी ही आवाज़ न सुने।</li>
+<li>आवाज़ पहचानने के लिए आपके फ़ोन का स्पीच-पहचान सिस्टम इस्तेमाल होता है।</li>
+<li>पाँच मिनट तक कोई बात न हो, तो माइक्रोफ़ोन अपने आप बंद हो जाता है, और ऐप यह बोलकर बता देता है।</li>
+<li>बोलकर रोकना: &quot;स्टोनिक स्क्रीन कंट्रोल बंद करो&quot;, &quot;स्टोनिक रुक जाओ&quot;, &quot;छोड़ दो&quot;, &quot;रुक जाओ&quot;, &quot;बंद करो&quot; या &quot;stop&quot; कहने से चलता काम तुरंत रुक जाता है। माइक्रोफ़ोन &quot;माइक बंद करो&quot; कहने से बंद होता है।</li>
+<li>सूचना में &quot;रोकें&quot; दबाने से, या वॉल्यूम नीचे वाला बटन देर तक दबाने से भी काम रुकता है और माइक्रोफ़ोन चलता रहता है।</li>
 <li>माइक्रोफ़ोन की अनुमति आप फ़ोन की सेटिंग में कभी भी बंद कर सकते हैं।</li>
 </ul>
 <h2>6. फ़ोन कंट्रोल कब और कैसे काम करता है</h2>
 <ul>
-<li>फ़ोन कंट्रोल तभी चलता है जब आप उसे शुरू करते हैं। चालू किए बिना ऐप दूसरी ऐप की स्क्रीन नहीं पढ़ता।</li>
+<li>फ़ोन कंट्रोल तभी चलता है जब आप उसे शुरू करते हैं। मुख्य स्क्रीन पर &quot;फ़ोन कंट्रोल&quot; बटन दबाते ही वह सीधे शुरू हो जाता है। पुष्टि की स्क्रीन नहीं आती। ऐप खुद बोलता है &quot;आपका फ़ोन अब मेरे नियंत्रण में है। बताइए क्या करना है।&quot; और फिर सुनता है।</li>
+<li>पहली बार शुरू करने से पहले एक बार हिंदी में सूचना दिखती है, जिसमें सब बातें लिखी हैं। यह एक बार ही दिखती है।</li>
+<li>ऐप खुला हो और कोई काम न चल रहा हो, तो &quot;फ़ोन कंट्रोल करो और इस ऐप में यह करो&quot; जैसा बोलने पर फ़ोन कंट्रोल शुरू होता है और वह काम होता है।</li>
+<li>चालू किए बिना ऐप दूसरी ऐप की स्क्रीन नहीं पढ़ता।</li>
 <li>यह दूसरी ऐप में केवल वही करता है जो आपने कहा है, और एक-एक कदम में।</li>
 <li>ऐप कोई सवाल पूछे, तो वह उसे बोलकर सुनाता है। फिर आप उसका जवाब बोलकर दे सकते हैं। बोलने का मौका न मिले या आवाज़ साफ़ न सुनाई दे, तो स्क्रीन पर लिखने का खाना आता है, और आप वहाँ लिखकर भेज सकते हैं।</li>
 <li>जवाब न बोला जाए और न लिखा जाए, तो ऐप इसे &quot;नहीं&quot; नहीं मानता। वह काम रोक देता है और कुछ नहीं करता।</li>
@@ -74,7 +87,7 @@ hr { margin: 2em 0; }
 <li>पैसे भेजना या भुगतान, संदेश भेजना, कुछ मिटाना या हटाना, खाता या पासवर्ड बदलना, अनुमति देना, ऐप इंस्टॉल या हटाना, शर्तें मानना, फ़ोन कॉल करना या ब्लॉक करना, इन सबसे पहले ऐप आपसे पूछता है।</li>
 <li>पासवर्ड वाली जगह को ऐप न पढ़ता है, न भरता है, न भेजता है।</li>
 <li>भुगतान की स्क्रीन, पासवर्ड वाली जगह या सिस्टम की अनुमति वाली स्क्रीन आए तो ऐप खुद रुक जाता है।</li>
-<li>रोकने के लिए सूचना में &quot;रोकें&quot; दबाएँ, या वॉल्यूम नीचे वाला बटन देर तक दबाएँ।</li>
+<li>रोकने के लिए बोलें &quot;रुक जाओ&quot; या &quot;स्टोनिक स्क्रीन कंट्रोल बंद करो&quot;, या सूचना में &quot;रोकें&quot; दबाएँ, या वॉल्यूम नीचे वाला बटन देर तक दबाएँ।</li>
 </ul>
 <h2>7. संपर्क के बटन</h2>
 <ul>
@@ -108,12 +121,15 @@ hr { margin: 2em 0; }
 <p>Stonic AI is an Android app. It opens the Stonic AI web page https://stonic-ai-kapilsamariya90.vercel.app/ full screen on your phone. You ask questions by voice and hear the answers spoken aloud.</p>
 <p>From version 1.7 it also has phone control. You say or type what to do in another app, and this app reads that app&#x27;s screen and presses buttons one step at a time. It is an assistive tool for people who cannot operate a touch screen app unaided.</p>
 <p>From version 1.8, if phone control asks you a question during a task, you can answer it by voice or by typing.</p>
+<p>From version 1.9, the &quot;Phone control&quot; button on the main screen starts phone control at once, with no confirmation screen. While phone control is on, the microphone listens continuously. You can stop it by voice.</p>
+<p>From version 1.10, you can choose the voice: Ananya, Aryan, ElevenLabs or Google. New installs use Google. The chosen voice is saved on your phone.</p>
+<p>From version 1.11, the voice list heading reads &quot;Voices&quot;. This does not change what data is used.</p>
 <h2>2. What the app asks for</h2>
 <ul>
-<li>The app needs microphone permission, so it can hear your voice. For phone control, this same permission is used when the app asks a question and listens for your spoken answer.</li>
+<li>The app needs microphone permission, so it can hear your voice. For phone control, this permission is used while phone control is on and the microphone hears what you say.</li>
 <li>The app uses the internet, because answers come from the internet.</li>
 <li>For phone control, the Accessibility service permission. You switch it on yourself in the phone&#x27;s Accessibility settings. Without it the app cannot read another app&#x27;s screen.</li>
-<li>Notification permission, so the &quot;Stop&quot; button is shown while phone control runs.</li>
+<li>Notification permission, so that while phone control runs the notification shows &quot;Microphone on&quot; and a &quot;Stop&quot; button. This tells you when the microphone is listening.</li>
 <li>The app does not ask for an account. It does not ask for your name, phone number, email or address.</li>
 <li>The app has no ads. It has no tracking and no analytics.</li>
 </ul>
@@ -121,9 +137,11 @@ hr { margin: 2em 0; }
 <p>Only on your phone:</p>
 <ul>
 <li>Your language choice (Hindi or English).</li>
-<li>Your voice choice (female or male).</li>
+<li>Your voice choice (Ananya, Aryan, ElevenLabs or Google).</li>
+<li>The recorded intro clips of Ananya and Aryan, downloaded once from the Stonic server and kept on your phone.</li>
 <li>A short memory list built from your conversations, such as city or preferences.</li>
 <li>The last few messages of the conversation.</li>
+<li>That the first-run phone control notice has been shown, so it is not shown again and again.</li>
 </ul>
 <p>While phone control runs, the screen text, the steps taken and your answers to its questions are kept only in the app&#x27;s temporary memory. They are removed when the task ends. They are not saved on the phone for good.</p>
 <p>The &quot;Forget everything&quot; button (सब कुछ भूल जाओ) erases this. You can also clear this app&#x27;s data in your phone settings.</p>
@@ -132,6 +150,7 @@ hr { margin: 2em 0; }
 <ul>
 <li>The text of your question is sent to the AI service that writes the answer. Your memory list and the last few messages are sent with it.</li>
 <li>The text of the answer is sent to a voice service, so it can be spoken to you.</li>
+<li>If Ananya, Aryan or ElevenLabs is chosen, the words to be spoken are sent to the Stonic server, which makes them into audio (MP3) and sends it back. If Google is chosen, the words stay on your phone and are spoken by the phone&#x27;s own voice.</li>
 <li>Your spoken words are turned into text by your phone&#x27;s speech recognition.</li>
 <li>According to the site&#x27;s policy, the server does not ask for or keep your name, phone number, email or address. The server does not keep your memory list.</li>
 <li>The AI and voice services are outside services. Their own policies may also apply. Their names are not written in this policy.</li>
@@ -141,20 +160,25 @@ hr { margin: 2em 0; }
 <ul>
 <li>The text of the other app&#x27;s current screen is sent to the site&#x27;s server: the words on buttons, fields and labels, and the screen title. Nothing from a password field is sent.</li>
 <li>Your request (for example &quot;check my balance&quot;) and the earlier steps of that task are sent too.</li>
+<li>When phone control is on and no task is running, every sentence you say is taken as a task request and sent to the server. While a task runs, your speech is checked only for stop words. Other speech is not sent.</li>
 <li>When the app asks you something, your answer (spoken or typed) is sent to the site&#x27;s server as text, together with that task. Your spoken answer is turned into text by your phone&#x27;s speech recognition first.</li>
 <li>This information is sent only for that task, and only when you have started phone control.</li>
 <li>If you keep &quot;do not send screen text to the server&quot; on, no screen text leaves the phone. The app then matches the button on the phone itself and presses one button. This makes the feature more limited.</li>
 </ul>
 <h2>5. When the microphone listens</h2>
 <ul>
-<li>The microphone listens only when you press the speak button.</li>
-<li>If &quot;continuous conversation&quot; is on, the microphone may open again by itself after each answer.</li>
-<li>During phone control, the microphone listens only after the app has asked you a question. It listens for your answer for a short time and then stops.</li>
-<li>You can turn off the microphone permission in your phone settings at any time.</li>
+<li>Outside phone control, the microphone listens only when you press the speak button in the app.</li>
+<li>While phone control is on, the microphone listens continuously, so that it can hear your request and your answers. It does not listen while Stonic is speaking, so that it does not hear its own voice.</li>
+<li>Your spoken words are turned into text by your phone&#x27;s speech recognition.</li>
+<li>If no one speaks for five minutes, the microphone closes by itself, and the app says so out loud.</li>
+<li>Speak to stop: &quot;स्टोनिक स्क्रीन कंट्रोल बंद करो&quot;, &quot;स्टोनिक रुक जाओ&quot;, &quot;छोड़ दो&quot;, &quot;रुक जाओ&quot;, &quot;बंद करो&quot; or &quot;stop&quot; stops the running task at once. The microphone stays on. Say &quot;माइक बंद करो&quot; to close the microphone.</li>
+<li>You can also stop with &quot;Stop&quot; in the notification, or by pressing and holding the volume-down button. The microphone stays on in that case too.</li>
+<li>The app&#x27;s microphone can be turned off in your phone settings at any time.</li>
 </ul>
 <h2>6. How phone control works</h2>
 <ul>
-<li>Phone control runs only when you start it. Without it turned on, the app does not read another app&#x27;s screen.</li>
+<li>Phone control runs only when you start it. Pressing the &quot;Phone control&quot; button on the main screen starts it at once, with no confirmation screen. The first time, you see a notice in Hindi first. Without it turned on, the app does not read another app&#x27;s screen.</li>
+<li>If the Accessibility or microphone permission is missing, the app opens the phone control settings screen instead.</li>
 <li>In the other app it does only what you asked, one step at a time.</li>
 <li>If the app asks you a question, it speaks the question. You can answer by voice. If it does not hear a voice answer, a box for typing your answer appears on the screen, and you can type it and send it.</li>
 <li>If no answer is given, by voice or by typing, the app treats it as &quot;no&quot; and stops the task. It does nothing further.</li>
@@ -162,7 +186,7 @@ hr { margin: 2em 0; }
 <li>Before paying or sending a payment, sending a message, deleting or removing anything, changing an account or password, giving a permission, installing or uninstalling an app, accepting terms, or making or blocking a phone call, it asks you first.</li>
 <li>The app never reads, types or sends anything in a password field.</li>
 <li>If a payment screen, a password field or a system permission screen appears, the app stops by itself.</li>
-<li>To stop, press &quot;Stop&quot; in the notification, or press and hold the volume-down button.</li>
+<li>To stop, say a stop phrase, press &quot;Stop&quot; in the notification, or press and hold the volume-down button.</li>
 </ul>
 <h2>7. Contact buttons</h2>
 <ul>
