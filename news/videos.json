@@ -1,0 +1,151 @@
+{
+ "version": 1,
+ "bulletin": "खबर वीडियो बुलेटिन, 1 जनवरी 2027",
+ "base": "https://kapilsamariya90-cyber.github.io/awaz-saathi/news/videos/",
+ "items": [
+  {
+   "id": "01",
+   "title": "नौकरी की खबर: संघ लोक सेवा आयोग की भर्ती",
+   "file": "01.m4a",
+   "seconds": 30.9,
+   "bytes": 194802,
+   "sha256": "0ec239f4ebc92460a5c1e9e683f131e77235cad144a6cffea8630aff808a3c18"
+  },
+  {
+   "id": "02",
+   "title": "नौकरी की खबर: रेलवे भर्ती बोर्ड, ग्रुप डी",
+   "file": "02.m4a",
+   "seconds": 27.6,
+   "bytes": 173215,
+   "sha256": "176233ad9960fba6a34190146709ae775f7928d9110f745dde31175ef4ca4242"
+  },
+  {
+   "id": "03",
+   "title": "नौकरी की खबर: हरियाणा कर्मचारी चयन आयोग",
+   "file": "03.m4a",
+   "seconds": 28.2,
+   "bytes": 176313,
+   "sha256": "bf7622d37f02040bf87c84758aba59f746b0bf1d53d2dd9956610a90c5621308"
+  },
+  {
+   "id": "04",
+   "title": "नौकरी की खबर: हरियाणा ग्रुप डी की परीक्षा",
+   "file": "04.m4a",
+   "seconds": 13.4,
+   "bytes": 85025,
+   "sha256": "bf302d19386df807f40dfcb9531f151b693b21762aa11c8f4a09d603affcba09"
+  },
+  {
+   "id": "05",
+   "title": "नौकरी की खबर: केंद्र सरकार की नौकरियाँ",
+   "file": "05.m4a",
+   "seconds": 20.9,
+   "bytes": 132643,
+   "sha256": "965b5419d59ab1f3cd73c12e654c5015dd460738dabd871cd0a7c223c4f67872"
+  },
+  {
+   "id": "06",
+   "title": "कश्मीर की खबर: हिमस्खलन में तबाही",
+   "file": "06.m4a",
+   "seconds": 43.2,
+   "bytes": 270805,
+   "sha256": "2959b6a130437671f5b03dad0cd220f17c74dc68345f5e93877e7b2efd4a8e1c"
+  },
+  {
+   "id": "07",
+   "title": "हरियाणा के राज्यपाल का अतिरिक्त प्रभार",
+   "file": "07.m4a",
+   "seconds": 12.0,
+   "bytes": 76531,
+   "sha256": "c341b150afa5ed0a140fe9db52fed8741d68df0b0123684fc5eb7d08cd4dadb0"
+  },
+  {
+   "id": "08",
+   "title": "रेल कानून: हाई स्पीड रेल",
+   "file": "08.m4a",
+   "seconds": 28.2,
+   "bytes": 177575,
+   "sha256": "1ba5935de627c9e9afe5d2e2637c23019b70d69adff697ee5e58139f0bdf1679"
+  },
+  {
+   "id": "09",
+   "title": "परिसीमन आयोग के अध्यक्ष",
+   "file": "09.m4a",
+   "seconds": 14.3,
+   "bytes": 90791,
+   "sha256": "d1d79968d2386c29c171b590c8f14b676f3235cf1964e4df37ae13de192c2fa6"
+  },
+  {
+   "id": "10",
+   "title": "नारी शक्ति वंदन वर्ष 2027",
+   "file": "10.m4a",
+   "seconds": 25.5,
+   "bytes": 160437,
+   "sha256": "da72f1b827851d7eb2e09c12e45a94a5d4cb6c3904de33b618acad592bacc159"
+  },
+  {
+   "id": "11",
+   "title": "देश की अर्थव्यवस्था का नया आँकड़ा",
+   "file": "11.m4a",
+   "seconds": 18.6,
+   "bytes": 116928,
+   "sha256": "6ffb85e87801fcaaec29a0dd02eee25673f99b0df24475609bf8c91b73b48769"
+  },
+  {
+   "id": "12",
+   "title": "राष्ट्रीय जाँच एजेंसी का आँकड़ा",
+   "file": "12.m4a",
+   "seconds": 14.6,
+   "bytes": 92430,
+   "sha256": "3d9020b0e5ada47c240421fd4dc8d6165e623527f28a085ad99bad6a61b78e66"
+  },
+  {
+   "id": "13",
+   "title": "संयुक्त राष्ट्र में बदलाव",
+   "file": "13.m4a",
+   "seconds": 15.0,
+   "bytes": 95025,
+   "sha256": "c17972ba1e004d90f1de776e930aa1c5aa846291b010e07b222adcdfbf240953"
+  },
+  {
+   "id": "14",
+   "title": "अमेरिका का तांबे पर टैरिफ",
+   "file": "14.m4a",
+   "seconds": 15.8,
+   "bytes": 100245,
+   "sha256": "c8aa692cb4912560bd716812e7c6b12c4c787ebe1460ee579edf3415c9bed79f"
+  },
+  {
+   "id": "15",
+   "title": "हरियाणा: ठेकेदारों पर सख्ती",
+   "file": "15.m4a",
+   "seconds": 10.7,
+   "bytes": 67896,
+   "sha256": "5eabea55a3240428d2ff964fb6ef5c09abe5b2df922d628322b2208a9805c18d"
+  },
+  {
+   "id": "16",
+   "title": "नए नियम: मोबाइल और सिम",
+   "file": "16.m4a",
+   "seconds": 43.4,
+   "bytes": 272615,
+   "sha256": "e96cb92fba6d7aecc89d3531c8f8e82c97528542ec86b03d96d69fdb8bfd6959"
+  },
+  {
+   "id": "17",
+   "title": "नए नियम: बैंक, उड़ान और शॉपिंग",
+   "file": "17.m4a",
+   "seconds": 33.2,
+   "bytes": 208961,
+   "sha256": "31304eb72bc91b7b692d3a449ae7d677b05faef46f5e6f497e377748dd680b95"
+  },
+  {
+   "id": "18",
+   "title": "आज की मुख्य खबरों का सार",
+   "file": "18.m4a",
+   "seconds": 54.0,
+   "bytes": 337102,
+   "sha256": "4d443f8ef1af145006fbe14fab3a55f69d61ce3c2ef8572099527662faee6e5c"
+  }
+ ]
+}
